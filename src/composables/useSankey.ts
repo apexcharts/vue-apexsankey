@@ -72,6 +72,14 @@ export function useSankey({ containerRef, data, options, onNodeClick }: UseSanke
     isReady.value = false
   }
 
+  /**
+   * re-reads the theme tokens and repaints in place (apexsankey >= 1.14.0);
+   * a no-op on older cores and before the first render
+   */
+  function refreshTokens() {
+    instance.value?.refreshTokens?.()
+  }
+
   function recreate() {
     destroy()
     init()
@@ -83,5 +91,5 @@ export function useSankey({ containerRef, data, options, onNodeClick }: UseSanke
   watch(data, () => { if (isReady.value) render() }, { deep: true })
   watch(() => options?.value, () => { if (isReady.value) recreate() }, { deep: true })
 
-  return { graph, isReady, render, destroy, recreate }
+  return { graph, isReady, render, destroy, recreate, refreshTokens }
 }

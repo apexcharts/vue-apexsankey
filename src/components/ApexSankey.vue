@@ -10,7 +10,7 @@ const containerRef = ref<HTMLElement | null>(null)
 const dataRef = toRef(props, 'data')
 const optionsRef = toRef(props, 'options')
 
-const { graph, isReady, render, destroy, recreate } = useSankey({
+const { graph, isReady, render, destroy, recreate, refreshTokens } = useSankey({
   containerRef,
   data: dataRef,
   options: optionsRef,
@@ -39,6 +39,7 @@ defineExpose({
   render,
   destroy,
   recreate,
+  refreshTokens,
 })
 </script>
 
